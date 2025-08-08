@@ -18,12 +18,35 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				'display': ['Playfair Display', 'serif'],
+				'sans': ['Inter', 'sans-serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				
+				// Luxury Brand Colors
+				gold: {
+					DEFAULT: 'hsl(var(--gold))',
+					light: 'hsl(var(--gold-light))',
+					dark: 'hsl(var(--gold-dark))',
+				},
+				champagne: {
+					DEFAULT: 'hsl(var(--champagne))',
+					dark: 'hsl(var(--champagne-dark))',
+				},
+				emerald: 'hsl(var(--emerald))',
+				ruby: 'hsl(var(--ruby))',
+				sapphire: 'hsl(var(--sapphire))',
+				pearl: 'hsl(var(--pearl))',
+				platinum: 'hsl(var(--platinum))',
+				charcoal: 'hsl(var(--charcoal))',
+				'deep-black': 'hsl(var(--deep-black))',
+				
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'

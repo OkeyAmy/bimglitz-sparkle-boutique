@@ -1,42 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Luxury Jewelry Brand Design System - Bim_glitz */
 
 @layer base {
   :root {
+    /* Brand Colors - Luxury Palette */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    --foreground: 0 0% 8%;
+    
+    /* Luxury Golds & Champagne */
+    --gold: 45 85% 65%;
+    --gold-light: 48 95% 80%;
+    --gold-dark: 42 75% 45%;
+    --champagne: 45 25% 85%;
+    --champagne-dark: 45 15% 70%;
+    
+    /* Gemstone Accents */
+    --emerald: 140 45% 35%;
+    --ruby: 350 80% 45%;
+    --sapphire: 220 85% 45%;
+    
+    /* Elegant Neutrals */
+    --pearl: 0 0% 98%;
+    --platinum: 0 0% 85%;
+    --charcoal: 0 0% 15%;
+    --deep-black: 0 0% 5%;
+    
+    /* System Colors with Luxury Touch */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: 0 0% 8%;
+    
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    --popover-foreground: 0 0% 8%;
+    
+    --primary: 45 85% 65%;
+    --primary-foreground: 0 0% 5%;
+    
+    --secondary: 45 25% 85%;
+    --secondary-foreground: 0 0% 15%;
+    
+    --muted: 45 15% 95%;
+    --muted-foreground: 0 0% 45%;
+    
+    --accent: 45 95% 80%;
+    --accent-foreground: 0 0% 8%;
+    
+    --destructive: 350 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 45 15% 90%;
+    --input: 45 15% 95%;
+    --ring: 45 85% 65%;
+    
+    /* Luxury Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(48 95% 80%), hsl(45 85% 65%), hsl(42 75% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 5%), hsl(0 0% 15%));
+    --gradient-shimmer: linear-gradient(90deg, transparent, hsl(45 85% 65% / 0.3), transparent);
+    
+    /* Shadows */
+    --shadow-luxury: 0 20px 40px -10px hsl(0 0% 0% / 0.15);
+    --shadow-card: 0 8px 25px -5px hsl(0 0% 0% / 0.1);
+    --shadow-gold: 0 8px 25px -5px hsl(45 85% 65% / 0.3);
+    
+    /* Animation Durations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-quick: all 0.2s ease-out;
+    
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +134,75 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
   }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Luxury Animations */
+  .animate-shimmer {
+    background: var(--gradient-shimmer);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-luxury);
+  }
+  
+  .luxury-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+  
+  .luxury-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-luxury);
+  }
+  
+  .gold-accent {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .gold-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-shimmer);
+    transition: left 0.5s ease;
+  }
+  
+  .gold-accent:hover::before {
+    left: 100%;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
